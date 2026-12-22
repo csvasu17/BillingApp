@@ -1,0 +1,22 @@
+<!--
+  Sign-in email (Supabase Auth). Paste into: Dashboard → Authentication → Email Templates
+  → "Magic Link" (existing users) AND "Confirm signup" (first sign-in). Subject: "Your sign-in code".
+  With the Supabase CLI instead: in supabase/config.toml
+    [auth.email.template.magic_link]
+    subject = "Your sign-in code"
+    content_path = "./supabase/templates/magic-link.html"
+  (and the same for [auth.email.template.confirmation]).
+
+  Also set in Authentication → URL Configuration:
+    Site URL:       https://<your app>
+    Redirect URLs:  https://<your app>/auth/confirm**
+
+  {{ .RedirectTo }} is https://<your app>/auth/confirm?next=… (set by lib/auth.ts), so the
+  token is appended with &. The page behind it signs in only when the person presses Continue.
+-->
+<h2>Sign in</h2>
+<p>Your sign-in code is:</p>
+<p style="font-size: 28px; font-weight: bold; letter-spacing: 6px; font-family: monospace;">{{ .Token }}</p>
+<p>It works for a few minutes. Or open this link on the device you're signing in on:</p>
+<p><a href="{{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email">Sign in</a></p>
+<p style="color: #666; font-size: 13px;">If you didn't ask to sign in, ignore this email. Nobody can sign in without the code.</p>

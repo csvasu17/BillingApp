@@ -1,0 +1,699 @@
+@tailwind base;
+@tailwind components;
+
+/* Scoped reset for Tailwind pages (preflight is off, see tailwind.config.ts).
+   :where() keeps specificity at zero so utility classes always win. */
+@layer base {
+  :where(.dash) *,
+  :where(.dash) ::before,
+  :where(.dash) ::after {
+    border-width: 0;
+    border-style: solid;
+    border-color: var(--line);
+  }
+  :where(.dash) :is(h1, h2, h3, p, ul, ol, dl, dd, figure, table) {
+    margin: 0;
+  }
+  :where(.dash) :is(ul, ol) {
+    list-style: none;
+    padding: 0;
+  }
+  :where(.dash) :is(button, input, select) {
+    font: inherit;
+    color: inherit;
+  }
+  :where(.dash) button {
+    background: transparent;
+    cursor: pointer;
+  }
+  :where(.dash) table {
+    border-collapse: collapse;
+  }
+}
+
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #16181d;
+  --muted: #5d6472;
+  --line: #e3e5ea;
+  --accent: #0b6e4f;
+  --accent-text: #ffffff;
+  --warn: #b42318;
+  --warn-bg: #fdecea;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111317;
+    --card: #1b1e24;
+    --text: #eceef2;
+    --muted: #a0a6b2;
+    --line: #2c3038;
+    --accent: #2fbf8a;
+    --accent-text: #0b1410;
+    --warn: #ff8a80;
+    --warn-bg: #3a1d1b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+}
+
+/* ---- pay page (/p/<token>) ---------------------------------------------- */
+.pay {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+}
+
+.pay p {
+  margin: 0;
+}
+
+.pay-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.pay-header {
+  margin-bottom: 16px;
+}
+
+.pay-muted,
+.pay-small,
+.pay-meta dt,
+.pay-footer {
+  color: var(--muted);
+}
+
+.pay-small {
+  font-size: 0.8125rem;
+}
+
+.pay-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.pay-label {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pay-amount {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 4px 0 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.pay-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--warn);
+  background: var(--warn-bg);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.pay-button {
+  display: block;
+  margin: 16px 0 10px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.pay-button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.pay-note {
+  margin-top: 12px !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pay-card--paid .pay-label {
+  color: var(--accent);
+}
+
+.pay-tick {
+  font-size: 1.125rem;
+}
+
+.pay-spinner {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: pay-spin 0.8s linear infinite;
+}
+
+@keyframes pay-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pay-spinner {
+    animation: none;
+  }
+}
+
+.pay-doc-title {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.pay-meta,
+.pay-totals {
+  margin: 0;
+}
+
+.pay-meta div,
+.pay-totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0;
+}
+
+.pay-meta dd,
+.pay-totals dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.pay-totals dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.pay-items {
+  list-style: none;
+  margin: 16px 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.pay-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+}
+
+.pay-items li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pay-items li > p {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.pay-strong {
+  font-weight: 700;
+}
+
+.pay-footer {
+  font-size: 0.8125rem;
+  text-align: center;
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+/* ---- settings (/settings) ------------------------------------------------ */
+.set {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.set-orgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.set-orgs a {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.set-orgs a[aria-current='page'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.set-section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+
+.set-section h2 {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.set-section h3 {
+  margin: 20px 0 4px;
+  font-size: 1rem;
+}
+
+.set-section p {
+  margin: 0 0 8px;
+}
+
+.set-notice-title {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.set-fields {
+  border: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.set-field {
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.set-field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin-bottom: 4px;
+}
+
+.set-field input,
+.set-field select,
+.set-field textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+
+.set-field input:focus-visible,
+.set-field select:focus-visible,
+.set-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.set-field [aria-invalid='true'] {
+  border-color: var(--warn);
+}
+
+.set-fields:disabled input,
+.set-fields:disabled select,
+.set-fields:disabled textarea {
+  opacity: 0.7;
+}
+
+.set-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+@media (max-width: 560px) {
+  .set-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.set-hint {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  margin: 4px 0 0 !important;
+}
+
+.set-error {
+  color: var(--warn);
+  font-size: 0.8125rem;
+  margin: 4px 0 0 !important;
+}
+
+.set-steps {
+  margin: 12px 0;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.set-steps li {
+  margin-bottom: 8px;
+}
+
+.set-steps b {
+  color: var(--text);
+}
+
+.set-section code {
+  font-size: 0.8125rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+
+.set-copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 8px;
+}
+
+.set-copy code {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.set-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.set-button {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+.set-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.set-button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.set-button--secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  font-size: 0.875rem;
+}
+
+.set-secondary {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---- team ---- */
+.set-team {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.set-team li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.set-team-who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.set-team-email {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.set-team-role {
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 8px;
+  color: var(--muted);
+}
+
+.set-team-actions,
+.set-team-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.set-team-inline select {
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 8px;
+}
+
+.set-team-note {
+  flex-basis: 100%;
+}
+
+.set-team-status {
+  margin: 8px 0 0 !important;
+}
+
+.set-invite-result {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.set-invite-result a.set-button {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.set-status {
+  margin: 0 !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.set-status--ok {
+  color: var(--accent);
+}
+
+.set-status--err {
+  color: var(--warn);
+}
+
+.set-status--info {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 16px !important;
+  font-weight: 400;
+}
+
+.set-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+}
+
+.set-badge--ok {
+  color: var(--accent);
+}
+
+.set-badge--warn {
+  color: #b54708;
+}
+
+.set-badge--off {
+  color: var(--muted);
+}
+
+.set-badge--err {
+  color: var(--warn);
+  background: var(--warn-bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  .set-badge--warn {
+    color: #fdb022;
+  }
+}
+
+/* Settings content sits under the shared app header (app/app-header.tsx);
+   the form column stays narrow for readable line lengths. */
+.set-page-title {
+  margin-bottom: 16px;
+}
+
+.set-page-title h1 {
+  margin: 0 0 4px;
+  font-size: 1.5rem;
+}
+
+/* ---- confirm dialog (app/confirm-dialog.tsx), used on Tailwind and settings pages alike ---- */
+.cdlg {
+  width: min(420px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.25);
+  /* Inheritance follows the DOM, not the top layer: don't pick up a table cell's alignment or size. */
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.cdlg::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.cdlg-inner {
+  padding: 20px;
+}
+
+.cdlg-title {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.cdlg-body {
+  margin: 0 0 4px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.cdlg-body p {
+  margin: 0 0 8px;
+}
+
+.cdlg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.cdlg-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.cdlg-btn--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+/* --card is white in light mode and near-black in dark mode, which reads on either red. */
+.cdlg-btn--danger {
+  border-color: var(--warn);
+  background: var(--warn);
+  color: var(--card);
+}
+
+.cdlg-btn:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* Utilities last, so they override the page styles above when both apply. */
+@tailwind utilities;
